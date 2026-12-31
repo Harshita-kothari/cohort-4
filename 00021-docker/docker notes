@@ -1,0 +1,8 @@
+docker contains image file & Container
+
+Image file consists code, dependencies , runtime env
+
+Container: Running instance of image
+
+
+Image -> Run -> Container

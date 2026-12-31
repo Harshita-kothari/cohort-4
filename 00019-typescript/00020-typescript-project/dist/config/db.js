@@ -1,0 +1,12 @@
+import mongoose from "mongoose";
+import ENV from "./env.js";
+export async function connectToDB() {
+    try {
+        await mongoose.connect(ENV.MONGO_URI);
+        console.log("connected to the database successfully");
+    }
+    catch (error) {
+        console.error("Failed to connect to the database", error);
+        process.exit(1);
+    }
+}
