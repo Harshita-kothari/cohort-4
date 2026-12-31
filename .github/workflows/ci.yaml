@@ -17,7 +17,7 @@ permissions:
 
 env:
   AWS_REGION: ap-south-1               # your AWS region
-  ECR_REPOSITORY: cohort-notes          # ECR repo name (not the full URI)
+  ECR_REPOSITORY: cohort_notes          # ECR repo name (not the full URI)
   ECS_CLUSTER: cohort-3                 # ECS cluster name
   ECS_SERVICE: cohort_notes_ci_cd_service        # ECS service name
   TASK_DEFINITION_FAMILY: cohort_notes_ci_cd_task_def # task definition family name
