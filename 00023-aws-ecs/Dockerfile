@@ -1,0 +1,22 @@
+FROM node:20-alpine AS builder 
+
+WORKDIR /builder-folder
+
+COPY package*.json .
+
+RUN npm install
+
+COPY . .
+
+RUN npm run build
+
+FROM node:20-slim AS runner 
+
+WORKDIR /app
+
+COPY --from=builder /builder-folder/dist ./dist
+COPY --from=builder /builder-folder/package*.json .
+
+RUN npm ci --omit=dev
+
+CMD ["node", "dist/server.js"]
